@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TERMINAL TYCOON</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+  @font-face { font-family:'Pixel'; src:url('fonts/Grand9K-Pixel.ttf'); }
+  html,body { margin:0; height:100%; overflow:hidden; background:#050408; }
+  #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #stage { position:relative; width:1280px; height:800px; transform-origin:center center; }
+  #cv { position:absolute; inset:0; }
+  /* the CRT screen is real DOM riding on the monitor's parallax layer */
+  #screen { position:absolute; left:400px; top:158px; width:478px; height:352px;
+    background:#050a05; overflow:hidden; font-family:'Pixel',monospace; cursor:text;
+    box-shadow: inset 0 0 40px #000, inset 0 0 8px #0f2210; }
+  #term { position:absolute; inset:8px 10px; color:#59c96a; font-size:13px; line-height:1.45;
+    white-space:pre-wrap; word-break:break-all; overflow:hidden;
+    text-shadow:0 0 4px #59c96a44; }
+  #term .dim { color:#3a7a44; }
+  #term .hot { color:#c9d05a; }
+  #term .bad { color:#c95a5a; text-shadow:0 0 5px #c95a5a66; }
+  #term .inv { background:#59c96a; color:#050a05; }
+  #screen .scan { position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, transparent 0 2px, #00000033 2px 3px); }
+  #screen .flick { position:absolute; inset:0; pointer-events:none; background:#59c96a;
+    opacity:0.02; animation:flick 0.11s steps(2) infinite; }
+  @keyframes flick { 50% { opacity:0.035 } }
+  #ending { position:fixed; inset:0; background:#000; display:none; z-index:60;
+    align-items:center; justify-content:center; flex-direction:column; gap:18px; cursor:pointer; }
+  #ending h1 { font-family:'Pixel',monospace; color:#c95a5a; font-size:34px; margin:0;
+    text-shadow:0 0 18px #c95a5a55; }
+  #ending p { font-family:'Pixel',monospace; color:#6a6a72; font-size:15px; margin:0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="cv" width="1280" height="800"></canvas>
+    <div id="screen">
+      <div id="term"></div>
+      <div class="scan"></div>
+      <div class="flick"></div>
+    </div>
+  </div>
+</div>
+<div id="ending"><h1 id="endTitle"></h1><p id="endSub"></p><p class="dim" style="color:#3a3a42">CLICK</p></div>
+<script src="game.js"></script>
+</body>
+</html>
